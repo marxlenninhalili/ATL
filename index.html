@@ -5,7 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ATL — Commission Work</title>
   <meta name="description" content="Portfolio and commissions by ATL.">
+  <meta name="theme-color" content="#071c28">
+  <link rel="preload" href="fonts/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="images/scene-dusk.webp" as="image">
   <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 
@@ -16,24 +20,120 @@
         <span></span><span></span>
       </button>
       <nav id="nav-links" class="nav-links">
-        <a href="#about">About</a>
         <a href="#projects">Projects</a>
+        <a href="#about">About</a>
         <a href="#skills">Skills</a>
-        <a href="#contact" class="nav-cta">Commission me</a>
+        <a href="#contact">Contact</a>
       </nav>
+      <a href="#contact" class="open-status">Commissions open</a>
     </div>
   </header>
 
   <main>
-    <!-- HERO -->
-    <section id="hero" class="hero">
-      <div class="container">
-        <p class="eyebrow">Commissions open</p>
-        <h1>Custom work,<br><span class="accent">made with care.</span></h1>
-        <p class="lead">I'm ATL. I take on commissioned projects from first sketch to final file, built around what you actually need.</p>
-        <div class="hero-actions">
-          <a href="#contact" class="btn btn-primary">Start a commission</a>
-          <a href="#projects" class="btn btn-ghost">See my work</a>
+    <!-- HERO: full-screen scene, big title and the row of projects.
+         The titles and texts for the four slides are at the top of script.js. -->
+    <section id="hero" class="hero" aria-label="Commissioned work">
+      <div class="scenes" aria-hidden="true">
+        <div class="scene on" style="background-image: url(images/scene-dusk.webp)"></div>
+      </div>
+
+      <div class="rail">
+        <div class="rail-line" role="group" aria-label="Type of work"></div>
+        <span class="rail-count" aria-hidden="true">01/04</span>
+      </div>
+
+      <div class="hero-text">
+        <h1 id="slide-title">Commissions</h1>
+        <p id="slide-text">I'm ATL. I take on commissioned projects from first sketch to final file, built around what you actually need.</p>
+        <a href="#contact" class="btn">Commission me <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+      </div>
+      <button class="next-title" type="button" aria-label="Next type of work">Illustration</button>
+
+      <div id="projects" class="work">
+        <ul class="track" tabindex="0" aria-label="Projects">
+          <li class="card" data-category="illustration">
+            <h3>Character Portrait</h3>
+            <span class="dots" aria-hidden="true"></span>
+            <div class="card-frame">
+              <button class="card-open" type="button" aria-label="View Character Portrait">
+                <img src="images/project-1.svg" alt="Illustrated portrait of a hooded traveller in front of a low sun" width="540" height="820">
+              </button>
+              <button class="save" type="button" aria-pressed="false" aria-label="Save Character Portrait as a reference">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-5-6 5z"/></svg>
+              </button>
+            </div>
+            <p class="card-text">A full-colour character portrait commissioned for a tabletop campaign.</p>
+          </li>
+          <li class="card" data-category="branding">
+            <h3>Café Identity</h3>
+            <span class="dots" aria-hidden="true"></span>
+            <div class="card-frame">
+              <button class="card-open" type="button" aria-label="View Café Identity">
+                <img src="images/project-2.svg" alt="Café logo under a striped awning, above a cup of coffee" width="540" height="820">
+              </button>
+              <button class="save" type="button" aria-pressed="false" aria-label="Save Café Identity as a reference">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-5-6 5z"/></svg>
+              </button>
+            </div>
+            <p class="card-text">Logo, colour palette and menu design for a small neighbourhood café.</p>
+          </li>
+          <li class="card" data-category="digital">
+            <h3>Stream Overlay Pack</h3>
+            <span class="dots" aria-hidden="true"></span>
+            <div class="card-frame">
+              <button class="card-open" type="button" aria-label="View Stream Overlay Pack">
+                <img src="images/project-3.svg" alt="Stream layout with camera frame, chat panel and alert over a neon landscape" width="540" height="820">
+              </button>
+              <button class="save" type="button" aria-pressed="false" aria-label="Save Stream Overlay Pack as a reference">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-5-6 5z"/></svg>
+              </button>
+            </div>
+            <p class="card-text">Animated overlays, alerts and panels for a Twitch streamer.</p>
+          </li>
+          <li class="card" data-category="illustration">
+            <h3>Album Cover</h3>
+            <span class="dots" aria-hidden="true"></span>
+            <div class="card-frame">
+              <button class="card-open" type="button" aria-label="View Album Cover">
+                <img src="images/project-4.svg" alt="Vinyl record setting like a sun over the sea, with a small sailing boat" width="540" height="820">
+              </button>
+              <button class="save" type="button" aria-pressed="false" aria-label="Save Album Cover as a reference">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-5-6 5z"/></svg>
+              </button>
+            </div>
+            <p class="card-text">Cover art and single artwork for an independent musician's debut EP.</p>
+          </li>
+          <li class="card" data-category="branding">
+            <h3>Merch Line</h3>
+            <span class="dots" aria-hidden="true"></span>
+            <div class="card-frame">
+              <button class="card-open" type="button" aria-label="View Merch Line">
+                <img src="images/project-5.svg" alt="White T-shirt with a round badge print, surrounded by stickers" width="540" height="820">
+              </button>
+              <button class="save" type="button" aria-pressed="false" aria-label="Save Merch Line as a reference">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-5-6 5z"/></svg>
+              </button>
+            </div>
+            <p class="card-text">T-shirt and sticker designs for a local creator's merch drop.</p>
+          </li>
+          <li class="card" data-category="digital">
+            <h3>Social Media Kit</h3>
+            <span class="dots" aria-hidden="true"></span>
+            <div class="card-frame">
+              <button class="card-open" type="button" aria-label="View Social Media Kit">
+                <img src="images/project-6.svg" alt="Phone showing a colourful grid of social media posts" width="540" height="820">
+              </button>
+              <button class="save" type="button" aria-pressed="false" aria-label="Save Social Media Kit as a reference">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-5-6 5z"/></svg>
+              </button>
+            </div>
+            <p class="card-text">Templates and post graphics for a small business's Instagram launch.</p>
+          </li>
+        </ul>
+        <div class="work-controls">
+          <button class="arrow" type="button" data-step="-1" aria-label="Previous project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button class="arrow" type="button" data-step="1" aria-label="Next project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+          <p class="counter"><span class="now">01</span><i></i><span class="total">06</span></p>
         </div>
       </div>
     </section>
@@ -45,7 +145,7 @@
           <span>ATL</span>
         </div>
         <div class="about-text reveal">
-          <h2 class="section-title"><span>01</span> About</h2>
+          <h2 class="section-title">About</h2>
           <p>I'm a freelance creator who works one on one with clients on commissioned pieces. Every project starts with a conversation about your goals, your style and your deadline.</p>
           <p>Replace this text with your story: how you started, what you love making, and who you like working with.</p>
           <ul class="stats">
@@ -57,73 +157,10 @@
       </div>
     </section>
 
-    <!-- PROJECTS -->
-    <section id="projects" class="section">
-      <div class="container">
-        <h2 class="section-title reveal"><span>02</span> Projects</h2>
-        <div class="filters reveal" role="group" aria-label="Filter projects">
-          <button class="filter active" data-filter="all">All</button>
-          <button class="filter" data-filter="illustration">Illustration</button>
-          <button class="filter" data-filter="branding">Branding</button>
-          <button class="filter" data-filter="digital">Digital</button>
-        </div>
-        <div class="grid">
-          <article class="card reveal" data-category="illustration">
-            <div class="card-media" style="--hue: 260"></div>
-            <div class="card-body">
-              <span class="tag">Illustration</span>
-              <h3>Character Portrait</h3>
-              <p>A full-colour character portrait commissioned for a tabletop campaign.</p>
-            </div>
-          </article>
-          <article class="card reveal" data-category="branding">
-            <div class="card-media" style="--hue: 20"></div>
-            <div class="card-body">
-              <span class="tag">Branding</span>
-              <h3>Café Identity</h3>
-              <p>Logo, colour palette and menu design for a small neighbourhood café.</p>
-            </div>
-          </article>
-          <article class="card reveal" data-category="digital">
-            <div class="card-media" style="--hue: 190"></div>
-            <div class="card-body">
-              <span class="tag">Digital</span>
-              <h3>Stream Overlay Pack</h3>
-              <p>Animated overlays, alerts and panels for a Twitch streamer.</p>
-            </div>
-          </article>
-          <article class="card reveal" data-category="illustration">
-            <div class="card-media" style="--hue: 320"></div>
-            <div class="card-body">
-              <span class="tag">Illustration</span>
-              <h3>Album Cover</h3>
-              <p>Cover art and single artwork for an independent musician's debut EP.</p>
-            </div>
-          </article>
-          <article class="card reveal" data-category="branding">
-            <div class="card-media" style="--hue: 140"></div>
-            <div class="card-body">
-              <span class="tag">Branding</span>
-              <h3>Merch Line</h3>
-              <p>T-shirt and sticker designs for a local creator's merch drop.</p>
-            </div>
-          </article>
-          <article class="card reveal" data-category="digital">
-            <div class="card-media" style="--hue: 45"></div>
-            <div class="card-body">
-              <span class="tag">Digital</span>
-              <h3>Social Media Kit</h3>
-              <p>Templates and post graphics for a small business's Instagram launch.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
     <!-- SKILLS -->
     <section id="skills" class="section">
       <div class="container">
-        <h2 class="section-title reveal"><span>03</span> Skills</h2>
+        <h2 class="section-title reveal">Skills</h2>
         <div class="skills">
           <div class="skill-group reveal">
             <h3>Craft</h3>
@@ -156,7 +193,7 @@
     <section id="contact" class="section">
       <div class="container contact">
         <div class="contact-intro reveal">
-          <h2 class="section-title"><span>04</span> Contact</h2>
+          <h2 class="section-title">Contact</h2>
           <p>Have a project in mind? Tell me a little about it and I'll reply within two working days.</p>
           <a class="contact-email" href="mailto:hello@example.com">hello@example.com</a>
           <div class="socials">
@@ -187,12 +224,26 @@
             <label for="message">Tell me about it</label>
             <textarea id="message" name="message" rows="5" required></textarea>
           </div>
-          <button type="submit" class="btn btn-primary">Send request</button>
+          <p class="saved" hidden></p>
+          <button type="submit" class="btn">Send request</button>
           <p class="form-status" role="status" aria-live="polite"></p>
         </form>
       </div>
     </section>
   </main>
+
+  <!-- Opens when a project picture is clicked -->
+  <dialog class="viewer" aria-labelledby="viewer-title">
+    <img src="data:," alt="">
+    <div class="viewer-text">
+      <h2 id="viewer-title"></h2>
+      <p></p>
+      <a href="#contact" class="btn">Ask for something like this</a>
+    </div>
+    <button class="viewer-close" type="button" aria-label="Close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+    </button>
+  </dialog>
 
   <footer class="footer">
     <div class="container">
